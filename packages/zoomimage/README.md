@@ -43,6 +43,9 @@
 
 * [Installation](#installation)
 * [setup](#setup)
+	* [Events](#events)
+* [Svelte 5](#svelte-5)
+	* [Another tag name](#another-tag-name)
 * [Demos](#demos)
 * [Demos and Development](#demos-and-development)
 	* [Repo Setup](#repo-setup)
@@ -79,6 +82,52 @@ imageModule.initialize();
 This component directly inherint `@nativescript-community/ui-image` so you can find the doc [here]()
 
 It adds a few properties
+
+### Events
+
+- **transformChanged**
+
+Fired each time the zoom/pan transform changes. The event data has the native transform: `android` (`android.graphics.Matrix`, drawable bounds to view) or `ios` (`CGAffineTransform`).
+
+
+[](#svelte-5)
+
+## Svelte 5
+
+For an app using `@nativescript-community/svelte-native` >= 5 (the plugin does not depend on it). One import registers the element and brings its typings for svelte-check, with the ones of `<image>`:
+
+```ts
+import { register } from '@nativescript-community/ui-zoomimage/svelte5';
+
+register(); // registers `<zoomimage>`, nothing is loaded until the tag is used
+```
+
+`zoomScale`, `minZoom`, `maxZoom` and the `transformChanged` and `zoomChanged` events are typed on `<zoomimage>`.
+
+### Another tag name
+
+To use another name, register it yourself and declare its attributes with the exported `ZoomImageAttributes` type:
+
+```ts
+import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+
+registerNativeViewElement('myzoomimage', () => require('@nativescript-community/ui-zoomimage').ZoomImg);
+```
+
+```ts
+// in a .d.ts of your app
+import type { ZoomImageAttributes } from '@nativescript-community/ui-zoomimage/svelte5';
+
+declare global {
+    namespace svelteNative.JSX {
+        interface IntrinsicElements {
+            myzoomimage: ZoomImageAttributes;
+        }
+    }
+}
+```
+
+Registered names are lowercased at runtime, so `<myZoomImage>` works too. But svelte-check only type checks a tag written exactly like the key you declared: use a lowercase name, like the default one.
 
 
 [](#demos)
