@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.2.0](https://github.com/nativescript-community/ui-image/compare/v5.1.1...v5.2.0) (2026-12-17)
+
+### Features
+
+* **svelte5:** add register() and export the attribute types of image and zoomimage ([2f3ecd6](https://github.com/nativescript-community/ui-image/commit/2f3ecd64378fe236fc8ec8cc48eed2b753449376))
+* **svelte5:** type the image and zoomimage JSX attributes from the plugins ([9ad0c6c](https://github.com/nativescript-community/ui-image/commit/9ad0c6c2f5f2f095ed597f1800849bdc3a11269f))
+
 ## [5.1.1](https://github.com/nativescript-community/ui-image/compare/v5.1.0...v5.1.1) (2026-11-13)
 
 **Note:** Version bump only for package @nativescript-community/ui-zoomimage
