@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.2.1](https://github.com/@nativescript-community/ui-image/compare/v5.2.0...v5.2.1) (2026-12-17)
+
+### Bug Fixes
+
+* **svelte5:** accept every `ScaleType` as `stretch` and type `clipToBounds` ([a2c93f4](https://github.com/@nativescript-community/ui-image/commit/a2c93f4cea9aa782bd930678b5a1c5eaae01c3ee))
+* **svelte5:** type the `animatable` field of the `finalImageSet` event ([29a0ff1](https://github.com/@nativescript-community/ui-image/commit/29a0ff183e8453f1467bbc3ce0cdb2cb824c615c))
+
 ## [5.2.0](https://github.com/@nativescript-community/ui-image/compare/v5.1.1...v5.2.0) (2026-12-17)
 
 ### Features
