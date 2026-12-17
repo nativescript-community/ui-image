@@ -30,6 +30,8 @@ export interface FinalEventData extends EventData {
     imageInfo: ImageInfo;
     android?: any; // Drawable;
     ios?: any; // UIImage
+    /** Android: the drawable as an `Animatable`, or `null` when it is not animated. */
+    animatable?: AnimatedImage | null;
     source?: string;
 }
 
@@ -391,6 +393,7 @@ export interface ImageProperties {
     alwaysFade: boolean;
     noCache: boolean;
     noRatioEnforce: boolean;
+    clipToBounds: boolean;
     tintColor: Color;
     headers: Record<string, string> | (() => Record<string, string>);
 }
