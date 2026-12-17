@@ -224,15 +224,14 @@ export declare const animatedImageViewProperty: Property<ImageBase, boolean>;
 export declare const needRequestImage: (target: any, propertyKey: string | symbol, descriptor: PropertyDescriptor) => void;
 export type BasicSrcType = string | ImageSource | ImageAsset;
 export type SrcType = BasicSrcType | ((ImageView: ImageBase) => BasicSrcType | PromiseLike<BasicSrcType>) | PromiseLike<BasicSrcType>;
-export declare abstract class ImageBase extends View {
-    static finalImageSetEvent: string;
-    static failureEvent: string;
-    static intermediateImageFailedEvent: string;
-    static intermediateImageSetEvent: string;
-    static releaseEvent: string;
-    static submitEvent: string;
-    static progressEvent: string;
-    static loadSourceEvent: string;
+/**
+ * The attributes of an `<image>`: the JSX typings of the svelte bindings are built from this interface, so a
+ * property is an element attribute when it is declared here. Merged into `ImageBase` below.
+ */
+export interface ImageProperties {
+    /**
+     * The image to show. Can be a path/URI, an `ImageSource`/`ImageAsset`, a `Promise` of those, or a function called with this view that returns one of those (or a `Promise`).
+     */
     src: SrcType;
     lowerResSrc: string;
     placeholderImageUri: string;
@@ -262,6 +261,17 @@ export declare abstract class ImageBase extends View {
     noRatioEnforce: boolean;
     tintColor: Color;
     headers: Record<string, string> | (() => Record<string, string>);
+}
+export interface ImageBase extends ImageProperties {}
+export declare abstract class ImageBase extends View {
+    static finalImageSetEvent: string;
+    static failureEvent: string;
+    static intermediateImageFailedEvent: string;
+    static intermediateImageSetEvent: string;
+    static releaseEvent: string;
+    static submitEvent: string;
+    static progressEvent: string;
+    static loadSourceEvent: string;
     readonly isLoading: boolean;
     get nativeImageViewProtected(): any;
     mCanRequestImage: boolean;

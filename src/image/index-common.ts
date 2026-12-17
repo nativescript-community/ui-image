@@ -356,6 +356,46 @@ export const needRequestImage = function (target: any, propertyKey: string | sym
 
 export type BasicSrcType = string | ImageSource | ImageAsset;
 export type SrcType = BasicSrcType | ((ImageView: ImageBase) => BasicSrcType | PromiseLike<BasicSrcType>) | PromiseLike<BasicSrcType>;
+/**
+ * The attributes of an `<image>`: the JSX typings of the svelte bindings are built from this interface, so a
+ * property is an element attribute when it is declared here. Merged into `ImageBase` below.
+ */
+export interface ImageProperties {
+    /**
+     * The image to show. Can be a path/URI, an `ImageSource`/`ImageAsset`, a `Promise` of those, or a function called with this view that returns one of those (or a `Promise`).
+     */
+    src: SrcType;
+    lowerResSrc: string;
+    placeholderImageUri: string;
+    failureImageUri: string;
+    stretch: ScaleType;
+    fadeDuration: number;
+    imageRotation: number;
+    backgroundUri: string;
+    progressiveRenderingEnabled: boolean;
+    localThumbnailPreviewsEnabled: boolean;
+    roundAsCircle: boolean;
+    roundBottomRightRadius: number;
+    roundTopLeftRadius: number;
+    roundTopRightRadius: number;
+    roundBottomLeftRadius: number;
+    blurRadius: number;
+    blurDownSampling: number;
+    autoPlayAnimations: boolean;
+    tapToRetryEnabled: boolean;
+    aspectRatio: number;
+    decodeWidth: number;
+    decodeHeight: number;
+    animatedImageView: boolean;
+    loadMode: 'sync' | 'async';
+    alwaysFade: boolean;
+    noCache: boolean;
+    noRatioEnforce: boolean;
+    tintColor: Color;
+    headers: Record<string, string> | (() => Record<string, string>);
+}
+export interface ImageBase extends ImageProperties {}
+
 @CSSType('Img')
 export abstract class ImageBase extends View {
     public static finalImageSetEvent: string = 'finalImageSet';
@@ -366,36 +406,6 @@ export abstract class ImageBase extends View {
     public static submitEvent: string = 'submit';
     public static progressEvent: string = 'progress';
     public static loadSourceEvent: string = 'loadSource';
-
-    public src: SrcType;
-    public lowerResSrc: string;
-    public placeholderImageUri: string;
-    public failureImageUri: string;
-    public stretch: ScaleType;
-    public fadeDuration: number;
-    public imageRotation: number;
-    public backgroundUri: string;
-    public progressiveRenderingEnabled: boolean;
-    public localThumbnailPreviewsEnabled: boolean;
-    public roundAsCircle: boolean;
-    public roundBottomRightRadius: number;
-    public roundTopLeftRadius: number;
-    public roundTopRightRadius: number;
-    public roundBottomLeftRadius: number;
-    public blurRadius: number;
-    public blurDownSampling: number;
-    public autoPlayAnimations: boolean;
-    public tapToRetryEnabled: boolean;
-    public aspectRatio: number;
-    public decodeWidth: number;
-    public decodeHeight: number;
-    public animatedImageView: boolean;
-    public loadMode: 'sync' | 'async';
-    public alwaysFade: boolean;
-    public noCache: boolean;
-    public noRatioEnforce: boolean;
-    public tintColor: Color;
-    headers: Record<string, string> | (() => Record<string, string>);
 
     public readonly isLoading: boolean;
 
