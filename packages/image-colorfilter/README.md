@@ -43,6 +43,7 @@
 
 * [Installation](#installation)
 * [setup](#setup)
+* [Svelte 5](#svelte-5)
 * [Demos](#demos)
 * [Demos and Development](#demos-and-development)
 	* [Repo Setup](#repo-setup)
@@ -79,6 +80,13 @@ installMixins();
 
 It adds one property `colorMatrix` which is a `number[]`
 You can find samples color matrix [here](https://github.com/skratchdot/color-matrix)
+
+
+[](#svelte-5)
+
+## Svelte 5
+
+For an app using `@nativescript-community/svelte-native` >= 5, `import '@nativescript-community/ui-image-colorfilter/svelte5'` types the `colorMatrix` attribute on `<image>` (types only, there is nothing to register). It comes with the typings of `@nativescript-community/ui-image/svelte5`, see there for the registration.
 
 
 [](#demos)

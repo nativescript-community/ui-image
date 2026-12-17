@@ -43,6 +43,9 @@
 
 * [Installation](#installation)
 * [setup](#setup)
+	* [Android: OkHttp is optional](#android-okhttp-is-optional)
+* [Svelte 5](#svelte-5)
+	* [Another tag name](#another-tag-name)
 * [API](#api)
 	* [Events](#events)
 		* [Event arguments](#event-arguments)
@@ -86,6 +89,65 @@ import imageModule = require("@nativescript-community/ui-image");
 //do this before creating any image view
 imageModule.initialize();
 ```
+
+`initialize` accepts an optional config:
+
+- `useOkhttp` (Android): a custom `okhttp3.OkHttpClient` used to download images.
+- `onInitialize` (Android and iOS): called before the native library is initialized, for very custom native handling.
+  Android gets `(glideConfiguration, config)`, iOS gets `(loadersManager, loaders, config)`.
+
+### Android: OkHttp is optional
+
+Images are downloaded with OkHttp by default. To not ship it, set this in the app `gradle.properties`
+(or `ext.glideUseOkHttp = "false"` in `before-plugins.gradle`):
+
+```
+glideUseOkHttp=false
+```
+
+Images are then downloaded with `HttpURLConnection`: headers, `progress` and `loadSource` events still work,
+but `useOkhttp` is ignored and you lose OkHttp's HTTP/2 and connection pooling.
+
+
+[](#svelte-5)
+
+## Svelte 5
+
+For an app using `@nativescript-community/svelte-native` >= 5 (the plugin does not depend on it). One import registers the element and brings its typings for svelte-check:
+
+```ts
+import { register } from '@nativescript-community/ui-image/svelte5';
+
+register(); // registers `<image>` (it overrides the core one), nothing is loaded until the tag is used
+```
+
+All the properties and the `finalImageSet`, `failure`, `progress` and `loadSource` events are typed on `<image>`.
+Add `import '@nativescript-community/ui-image-colorfilter/svelte5'` to also type the `colorMatrix` attribute.
+
+### Another tag name
+
+To use another name, register it yourself and declare its attributes with the exported `ImageAttributes` type:
+
+```ts
+import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+
+registerNativeViewElement('myimage', () => require('@nativescript-community/ui-image').Img);
+```
+
+```ts
+// in a .d.ts of your app
+import type { ImageAttributes } from '@nativescript-community/ui-image/svelte5';
+
+declare global {
+    namespace svelteNative.JSX {
+        interface IntrinsicElements {
+            myimage: ImageAttributes;
+        }
+    }
+}
+```
+
+Registered names are lowercased at runtime, so `<myImage>` works too. But svelte-check only type checks a tag written exactly like the key you declared: use a lowercase name, like the default one.
 
 
 [](#api)
@@ -320,6 +382,7 @@ export function onSubmit(args: EventData) {
 - **src** 
 
 String value used for the image URI. You can use this property to set the image to be loaded from remote location (http, https), from the resources and local files of your {N} application.
+It can also be an `ImageSource`/`ImageAsset`, a `Promise`, or a function called with the view as argument and returning one of those (or a `Promise` of those).
 
 ```xml
 <@nativescript-community/ui-image:Img src="https://docs.nativescript.org/angular/img/cli-getting-started/angular/chapter0/NativeScript_logo.png"/>
@@ -442,6 +505,7 @@ Number value used as the downsampled width of the imageModule drawable.
 - **headers**
 
 Object that defines custom request headers to be sent with the image download request.
+It can also be a function returning the headers, called each time the image is requested (for example to always send a fresh token).
 
 ```xml
 <@nativescript-community/ui-image:Img headers="{Authorization: 'bearer abcdefghijk'}"/>

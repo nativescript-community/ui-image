@@ -41,6 +41,44 @@ glideUseOkHttp=false
 Images are then downloaded with `HttpURLConnection`: headers, `progress` and `loadSource` events still work,
 but `useOkhttp` is ignored and you lose OkHttp's HTTP/2 and connection pooling.
 
+## Svelte 5
+
+For an app using `@nativescript-community/svelte-native` >= 5 (the plugin does not depend on it). One import registers the element and brings its typings for svelte-check:
+
+```ts
+import { register } from '@nativescript-community/ui-image/svelte5';
+
+register(); // registers `<image>` (it overrides the core one), nothing is loaded until the tag is used
+```
+
+All the properties and the `finalImageSet`, `failure`, `progress` and `loadSource` events are typed on `<image>`.
+Add `import '@nativescript-community/ui-image-colorfilter/svelte5'` to also type the `colorMatrix` attribute.
+
+### Another tag name
+
+To use another name, register it yourself and declare its attributes with the exported `ImageAttributes` type:
+
+```ts
+import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+
+registerNativeViewElement('myimage', () => require('@nativescript-community/ui-image').Img);
+```
+
+```ts
+// in a .d.ts of your app
+import type { ImageAttributes } from '@nativescript-community/ui-image/svelte5';
+
+declare global {
+    namespace svelteNative.JSX {
+        interface IntrinsicElements {
+            myimage: ImageAttributes;
+        }
+    }
+}
+```
+
+Registered names are lowercased at runtime, so `<myImage>` works too. But svelte-check only type checks a tag written exactly like the key you declared: use a lowercase name, like the default one.
+
 ## API
 
 ### Events

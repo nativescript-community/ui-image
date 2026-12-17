@@ -1,7 +1,10 @@
-// Types only: `import '@nativescript-community/ui-image/svelte5'` in a Svelte 5 app declares the attributes of
-// the `<image>` element (registered with `Img`) for svelte-check.
-import type {} from '@nativescript-community/svelte-native'; // brings in the `svelteNative.JSX` types
+// The `<image>` JSX typings, in a `.d.ts` so that `../../zoomimage/svelte5` can load them from the sources (a `.ts` entry of
+// another package would be outside its `rootDir`). Loaded by `./index`.
+/// <reference types="@nativescript-community/svelte-native" preserve="true" />
 import type { FailureEventData, FinalEventData, ImageProperties, LoadSourceEventData, ProgressEventData } from '..';
+
+/** The attributes of `<image>`, to type a tag registered under another name. */
+export type ImageAttributes = svelteNative.JSX.ImageAttributes;
 
 declare global {
     namespace svelteNative.JSX {
