@@ -30,6 +30,8 @@ export interface FinalEventData extends EventData {
     imageInfo: ImageInfo;
     android?: any; // Drawable;
     ios?: any; // UIImage
+    /** Android: the drawable as an `Animatable`, or `null` when it is not animated. */
+    animatable?: AnimatedImage | null;
     source?: string;
 }
 
