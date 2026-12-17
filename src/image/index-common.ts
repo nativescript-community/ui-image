@@ -391,6 +391,7 @@ export interface ImageProperties {
     alwaysFade: boolean;
     noCache: boolean;
     noRatioEnforce: boolean;
+    clipToBounds: boolean;
     tintColor: Color;
     headers: Record<string, string> | (() => Record<string, string>);
 }

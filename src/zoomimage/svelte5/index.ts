@@ -17,7 +17,7 @@ export type ZoomImageAttributes = svelteNative.JSX.ZoomImageAttributes;
 
 declare global {
     namespace svelteNative.JSX {
-        interface ZoomImageAttributes extends ImageAttributes, Partial<ZoomImageProperties> {
+        interface ZoomImageAttributes extends PluginImageAttributes, Partial<ZoomImageProperties> {
             'on:transformChanged'?: (args: TransformEventData) => void;
             'on:zoomChanged'?: (args: ZoomChangedEventData) => void;
         }
