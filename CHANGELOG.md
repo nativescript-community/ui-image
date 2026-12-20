@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.2.2](https://github.com/@nativescript-community/ui-image/compare/v5.2.1...v5.2.2) (2026-12-20)
+
+### Bug Fixes
+
+* **svelte5:** return any from the image createElement overloads ([53e3f76](https://github.com/@nativescript-community/ui-image/commit/53e3f766b21634bfd91e271926041f9ddc6f4416))
+
 ## [5.2.1](https://github.com/@nativescript-community/ui-image/compare/v5.2.0...v5.2.1) (2026-12-17)
 
 ### Bug Fixes
