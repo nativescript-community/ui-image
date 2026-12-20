@@ -1,7 +1,6 @@
 // The `<image>` JSX typings, in a `.d.ts` so that `../../zoomimage/svelte5` can load them from the sources (a `.ts` entry of
 // another package would be outside its `rootDir`). Loaded by `./index`.
 /// <reference types="@nativescript-community/svelte-native" preserve="true" />
-import type { NativeElementNode } from '@nativescript-community/svelte-native/dom';
 import type { FailureEventData, FinalEventData, ImageProperties, LoadSourceEventData, ProgressEventData, ScaleType } from '..';
 
 /** The `stretch` values of the plugin (`ScaleType`): `fitStart`, `centerCrop`... */
@@ -28,7 +27,7 @@ declare global {
         interface PluginImageAttributes extends Omit<ImageAttributes, 'stretch'> {
             stretch?: ImageStretch;
         }
-        function createElement<Key extends 'image'>(element: Key | undefined | null, attrs: MultiPlatform<PluginImageAttributes>): NativeElementNode<any>;
-        function createElement<Key extends 'image', T>(element: Key | undefined | null, attrsEnhancers: T, attrs: MultiPlatform<PluginImageAttributes> & T): NativeElementNode<any>;
+        function createElement<Key extends 'image'>(element: Key | undefined | null, attrs: MultiPlatform<PluginImageAttributes>): any;
+        function createElement<Key extends 'image', T>(element: Key | undefined | null, attrsEnhancers: T, attrs: MultiPlatform<PluginImageAttributes> & T): any;
     }
 }
